@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balakrishna Tulluru — Supply Chain Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#151d29;
+    --paper:#f4f5f2;
+    --panel:#ffffff;
+    --steel:#3a5068;
+    --steel-dim:#7c8a9a;
+    --amber:#e2932f;
+    --amber-dim:#c67d1e;
+    --teal:#2c7a72;
+    --line:#d8dad4;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--amber);color:var(--ink);}
+
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  a{color:inherit;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+
+  @media(max-width:640px){.wrap{padding:0 20px;}}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(244,245,242,0.9);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;
+  }
+  .nav-mark{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;letter-spacing:0.02em;}
+  .nav-mark span{color:var(--amber);}
+  .nav-links{display:flex;gap:28px;font-size:13px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;}
+  .nav-links a{text-decoration:none;color:var(--steel-dim);transition:color .2s;}
+  .nav-links a:hover{color:var(--ink);}
+  @media(max-width:640px){.nav-links{display:none;}}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:96px 0 64px;
+    position:relative;
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    color:var(--amber-dim);
+    margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--amber-dim);display:inline-block;}
+  header.hero h1{
+    font-size:clamp(38px,6vw,64px);
+    line-height:1.04;
+    max-width:820px;
+  }
+  header.hero h1 em{
+    font-style:normal;
+    color:var(--steel);
+    display:block;
+  }
+  .hero-sub{
+    max-width:560px;
+    margin-top:22px;
+    font-size:17px;
+    color:#42495a;
+  }
+  .hero-contact{
+    display:flex;flex-wrap:wrap;gap:18px;
+    margin-top:32px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+  }
+  .hero-contact a, .hero-contact span{
+    text-decoration:none;
+    padding:8px 14px;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    color:var(--steel);
+    transition:border-color .2s, color .2s;
+  }
+  .hero-contact a:hover{border-color:var(--amber-dim);color:var(--ink);}
+
+  /* ---------- FLOW LINE (signature element) ---------- */
+  .flowline{
+    margin-top:64px;
+    position:relative;
+    padding:34px 0 10px;
+  }
+  .flowline svg{width:100%;height:auto;display:block;}
+  .flow-path{
+    fill:none;stroke:var(--line);stroke-width:1.5;
+  }
+  .flow-path-active{
+    fill:none;stroke:var(--amber);stroke-width:1.5;
+    stroke-dasharray:900;stroke-dashoffset:900;
+    animation:draw 2.4s ease forwards .3s;
+  }
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .flow-node{
+    fill:var(--paper);stroke:var(--steel);stroke-width:1.5;
+  }
+  .flow-node-fill{fill:var(--amber);}
+  .flow-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    fill:var(--steel-dim);
+  }
+  .flow-value{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:20px;
+    fill:var(--ink);
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:76px 0;border-top:1px solid var(--line);}
+  .sec-head{
+    display:flex;align-items:baseline;gap:16px;
+    margin-bottom:40px;
+  }
+  .sec-num{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--amber-dim);
+    font-size:13px;
+  }
+  .sec-head h2{font-size:26px;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;grid-template-columns:1.4fr 1fr;gap:48px;
+  }
+  @media(max-width:760px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{color:#3a4150;font-size:15.5px;}
+  .about-grid p + p{margin-top:14px;}
+  .about-facts{
+    border-left:1px solid var(--line);
+    padding-left:28px;
+    display:flex;flex-direction:column;gap:18px;
+  }
+  .fact-num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;color:var(--steel);}
+  .fact-label{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--steel-dim);text-transform:uppercase;letter-spacing:.05em;}
+
+  /* ---------- SKILLS ---------- */
+  .skill-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media(max-width:760px){.skill-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:480px){.skill-grid{grid-template-columns:1fr;}}
+  .skill-cell{background:var(--panel);padding:22px 20px;}
+  .skill-cell h3{
+    font-size:12px;font-family:'IBM Plex Mono',monospace;
+    text-transform:uppercase;letter-spacing:.06em;
+    color:var(--amber-dim);margin-bottom:12px;
+  }
+  .skill-cell ul{list-style:none;font-size:14px;color:#333a47;display:flex;flex-direction:column;gap:6px;}
+
+  /* ---------- EXPERIENCE ---------- */
+  .role{
+    display:grid;grid-template-columns:220px 1fr;gap:32px;
+    padding:32px 0;
+    border-top:1px solid var(--line);
+    position:relative;
+  }
+  .role:first-of-type{border-top:none;}
+  @media(max-width:700px){.role{grid-template-columns:1fr;gap:12px;}}
+  .role-meta{position:sticky;top:80px;align-self:start;}
+  .role-company{font-size:19px;font-weight:600;font-family:'Space Grotesk',sans-serif;}
+  .role-dates{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--steel-dim);margin-top:6px;}
+  .role-title{font-size:13px;color:var(--amber-dim);margin-top:10px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;}
+  .role-list{list-style:none;display:flex;flex-direction:column;gap:14px;}
+  .role-list li{
+    padding-left:20px;position:relative;font-size:15px;color:#2f3644;
+  }
+  .role-list li::before{
+    content:"";position:absolute;left:0;top:9px;width:8px;height:1.5px;background:var(--amber);
+  }
+  .role-list b{color:var(--ink);font-weight:600;}
+  .role-env{
+    margin-top:18px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--steel-dim);
+    padding-top:14px;border-top:1px dashed var(--line);
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  @media(max-width:700px){.edu-grid{grid-template-columns:1fr;}}
+  .edu-block h3{font-size:15px;font-family:'IBM Plex Mono',monospace;color:var(--amber-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:16px;}
+  .edu-item{margin-bottom:14px;}
+  .edu-item .deg{font-weight:600;font-size:15px;}
+  .edu-item .school{font-size:14px;color:var(--steel-dim);}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    padding:80px 0 48px;
+    border-top:1px solid var(--line);
+  }
+  footer h2{font-size:clamp(28px,4vw,42px);max-width:620px;}
+  .contact-row{
+    margin-top:36px;display:flex;flex-wrap:wrap;gap:14px;
+  }
+  .btn{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;
+    text-decoration:none;padding:14px 22px;
+    border:1px solid var(--ink);color:var(--ink);
+    border-radius:var(--radius);
+    transition:background .2s,color .2s;
+  }
+  .btn.solid{background:var(--ink);color:var(--paper);}
+  .btn:hover{background:var(--amber);border-color:var(--amber);color:var(--ink);}
+  .btn.solid:hover{background:var(--amber);color:var(--ink);}
+  .foot-note{margin-top:56px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--steel-dim);}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    .flow-path-active{animation:none;stroke-dashoffset:0;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark">TULLURU<span>.</span>BK</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Supply Chain Analyst · 4+ Years</div>
+    <h1>Balakrishna Tulluru<em>Planning &amp; analytics across global supply networks.</em></h1>
+    <p class="hero-sub">I build the forecasting models, dashboards, and automation that keep large distribution networks accurate, visible, and moving — across SAP, Kinaxis, Power BI, and cloud-based simulation tools.</p>
+    <div class="hero-contact">
+      <a href="mailto:tulluru.bk@gmail.com">tulluru.bk@gmail.com</a>
+      <a href="tel:+15123256603">+1 (512) 325-6603</a>
+      <span>USA · Remote</span>
+      <a href="https://www.linkedin.com/in/balakrishna-tulluru/" target="_blank" rel="noopener" id="linkedin-link">LinkedIn ↗</a>
+    </div>
+
+    <div class="flowline reveal">
+      <svg viewBox="0 0 900 120" preserveAspectRatio="xMidYMid meet">
+        <path class="flow-path" d="M20,60 C 200,60 250,60 340,60 S 500,60 560,60 S 780,60 880,60"/>
+        <path class="flow-path-active" d="M20,60 C 200,60 250,60 340,60 S 500,60 560,60 S 780,60 880,60"/>
+
+        <circle class="flow-node flow-node-fill" cx="20" cy="60" r="5"/>
+        <text class="flow-value" x="0" y="34">27%</text>
+        <text class="flow-label" x="0" y="90">Cost tracking accuracy</text>
+
+        <circle class="flow-node flow-node-fill" cx="340" cy="60" r="5"/>
+        <text class="flow-value" x="300" y="34">19%</text>
+        <text class="flow-label" x="288" y="90">Forecast accuracy lift</text>
+
+        <circle class="flow-node flow-node-fill" cx="560" cy="60" r="5"/>
+        <text class="flow-value" x="530" y="34">24%</text>
+        <text class="flow-label" x="522" y="90">Fewer process errors</text>
+
+        <circle class="flow-node flow-node-fill" cx="880" cy="60" r="5"/>
+        <text class="flow-value" x="825" y="34">50+</text>
+        <text class="flow-label" x="812" y="90">DCs supported</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">01</span><h2>About</h2></div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I'm a supply chain analyst with over four years of experience supporting global supply planning, inventory management, and analytics-driven decision-making across large, complex networks.</p>
+        <p>My work sits at the intersection of ERP/MRP systems — SAP, Kinaxis, O9 Solutions — and the analytical tools that turn planning data into decisions: SQL, Power BI, Python. I partner closely with engineering, operations, and finance teams to keep supply available, forecasts accurate, and networks resilient, and I bring hands-on exposure to cloud infrastructure, Lean/Six Sigma methods, and KPI-driven performance work.</p>
+      </div>
+      <div class="about-facts reveal">
+        <div>
+          <div class="fact-num mono">4+</div>
+          <div class="fact-label">Years in supply chain analytics</div>
+        </div>
+        <div>
+          <div class="fact-num mono">2</div>
+          <div class="fact-label">Global enterprise environments</div>
+        </div>
+        <div>
+          <div class="fact-num mono">CPIM · CSCP</div>
+          <div class="fact-label">APICS / ASCM certified</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">02</span><h2>Technical Toolkit</h2></div>
+    <div class="skill-grid reveal">
+      <div class="skill-cell">
+        <h3>Core Functional</h3>
+        <ul>
+          <li>Demand Forecasting &amp; IBP</li>
+          <li>S&amp;OP Planning</li>
+          <li>Inventory Management</li>
+          <li>Capacity &amp; Scenario Modeling</li>
+          <li>Procurement &amp; Vendor Mgmt</li>
+          <li>KPI Tracking &amp; Variance Analysis</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <h3>Data &amp; Visualization</h3>
+        <ul>
+          <li>SQL</li>
+          <li>Power BI (DAX)</li>
+          <li>Tableau</li>
+          <li>Alteryx</li>
+          <li>Excel (Advanced, VBA)</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <h3>ERP &amp; Planning Systems</h3>
+        <ul>
+          <li>SAP ERP / S/4HANA</li>
+          <li>SAP MRP</li>
+          <li>Kinaxis RapidResponse</li>
+          <li>Blue Yonder (JDA)</li>
+          <li>O9 Solutions</li>
+          <li>Oracle NetSuite · Infor Nexus</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <h3>Cloud &amp; Advanced Analytics</h3>
+        <ul>
+          <li>Google Cloud (BigQuery, Vertex AI)</li>
+          <li>AWS SageMaker (ML, CV)</li>
+          <li>Digital Twin Simulation (AnyLogic)</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <h3>Automation</h3>
+        <ul>
+          <li>UiPath RPA</li>
+          <li>Python (workflow &amp; analytics)</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <h3>Logistics &amp; Warehouse</h3>
+        <ul>
+          <li>Manhattan WMS/TMS</li>
+          <li>Order Management (OMS)</li>
+          <li>3PL Optimization Tools</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">03</span><h2>Experience</h2></div>
+
+    <div class="role reveal">
+      <div class="role-meta">
+        <div class="role-company">Lowe's</div>
+        <div class="role-dates">Jan 2026 — Present</div>
+        <div class="role-title">Supply Chain Analyst · Remote, USA</div>
+      </div>
+      <div>
+        <ul class="role-list">
+          <li>Led multi-tier supply and spare-parts planning for high-volume product lines in <b>SAP S/4HANA</b> and <b>Kinaxis RapidResponse</b>, ensuring end-to-end supply readiness across <b>50+ distribution centers</b>.</li>
+          <li>Built and maintained BOM structures for new and existing SKUs, strengthening component-level visibility and improving cost-tracking accuracy by <b>27%</b>.</li>
+          <li>Designed Power BI dashboards and SQL data models to track inventory turnover, forecast accuracy, and capacity utilization for senior leadership reporting.</li>
+          <li>Applied AI-enabled digital twin simulations (<b>AnyLogic</b>) to model network bottlenecks and optimize spare-parts availability, improving system uptime reliability.</li>
+          <li>Partnered cross-functionally with engineering and logistics on demand-supply balancing, lifting spares forecast accuracy by <b>19%</b> and cutting excess inventory by <b>13%</b>.</li>
+          <li>Drove Lean/Six Sigma process improvements and deployed <b>UiPath RPA</b> for replenishment workflows, reducing manual processing errors by <b>24%</b>.</li>
+        </ul>
+        <div class="role-env">Environment — SAP S/4HANA · Kinaxis RapidResponse · Power BI (DAX) · SQL · Excel VBA · AWS SageMaker · AnyLogic</div>
+      </div>
+    </div>
+
+    <div class="role reveal">
+      <div class="role-meta">
+        <div class="role-company">Tech Mahindra</div>
+        <div class="role-dates">Jul 2020 — May 2023</div>
+        <div class="role-title">Supply Chain Analyst · Hyderabad, India</div>
+      </div>
+      <div>
+        <ul class="role-list">
+          <li>Supported global cloud manufacturing and technology supply chain clients, managing BOM data integrity and supplier cost analysis across <b>SAP ECC</b> and <b>Oracle NetSuite</b>.</li>
+          <li>Built SQL-based analytical tools to support supply-demand balancing, supplier KPI scorecards, and purchase-price-variance (PPV) tracking.</li>
+          <li>Partnered with product engineering teams to map end-to-end component lifecycles, reducing obsolescence risk and maintaining data compliance standards.</li>
+          <li>Automated reporting pipelines using Power BI and Excel, improving data visibility and planning-cycle efficiency by <b>25%</b>.</li>
+        </ul>
+        <div class="role-env">Environment — SAP ECC · Oracle NetSuite · Power BI · SQL · Alteryx · Advanced Excel</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">04</span><h2>Education &amp; Certification</h2></div>
+    <div class="edu-grid reveal">
+      <div class="edu-block">
+        <h3>Education</h3>
+        <div class="edu-item">
+          <div class="deg">M.S. in Data Science</div>
+          <div class="school">Lindsey Wilson University, Kentucky</div>
+        </div>
+        <div class="edu-item">
+          <div class="deg">B.Tech, Computer Science Engineering</div>
+          <div class="school">KL University, Andhra Pradesh, India</div>
+        </div>
+      </div>
+      <div class="edu-block">
+        <h3>Certifications</h3>
+        <div class="edu-item">
+          <div class="deg">CPIM — Certified in Planning and Inventory Management</div>
+          <div class="school">APICS</div>
+        </div>
+        <div class="edu-item">
+          <div class="deg">CSCP — Certified Supply Chain Professional</div>
+          <div class="school">APICS / ASCM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2 class="reveal">Let's talk about your supply chain data.</h2>
+    <div class="contact-row reveal">
+      <a class="btn solid" href="mailto:tulluru.bk@gmail.com">Email me</a>
+      <a class="btn" href="tel:+15123256603">+1 (512) 325-6603</a>
+      <a class="btn" href="https://www.linkedin.com/in/balakrishna-tulluru/" target="_blank" rel="noopener" id="linkedin-link-2">LinkedIn ↗</a>
+    </div>
+    <div class="foot-note">Balakrishna Tulluru — Supply Chain Analyst — USA</div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
